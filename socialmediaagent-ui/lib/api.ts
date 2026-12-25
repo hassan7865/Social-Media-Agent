@@ -5,11 +5,11 @@ export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000
 type RetryConfig = InternalAxiosRequestConfig & { _retry?: boolean };
 let refreshRequest: Promise<unknown> | null = null;
 
-function redirectToLoginOnce() {
+function redirectToHomeOnce() {
   if (typeof window === "undefined") return;
   const currentPath = window.location.pathname;
-  if (currentPath === "/login") return;
-  window.location.replace("/login");
+  if (currentPath === "/") return;
+  window.location.replace("/");
 }
 
 export const api = axios.create({
@@ -38,12 +38,12 @@ api.interceptors.response.use(
     }
 
     if (isAuthEndpoint) {
-      redirectToLoginOnce();
+      redirectToHomeOnce();
       return Promise.reject(error);
     }
 
     if (config._retry) {
-      redirectToLoginOnce();
+      redirectToHomeOnce();
       return Promise.reject(error);
     }
 
@@ -56,7 +56,7 @@ api.interceptors.response.use(
       await refreshRequest;
       return api(config);
     } catch (refreshError) {
-      redirectToLoginOnce();
+      redirectToHomeOnce();
       return Promise.reject(refreshError);
     } finally {
       refreshRequest = null;

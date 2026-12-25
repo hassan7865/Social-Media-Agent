@@ -33,12 +33,14 @@ type PageHeaderProps = {
 
 export function PageHeader({ title, description, badge, actions, className }: PageHeaderProps) {
   return (
-    <div className={cn("rounded-3xl border border-outline-variant/20 bg-white p-6 shadow-sm", className)}>
+    <div className={cn("rounded-sm border border-[#D5D1C5] bg-white p-6", className)}>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           {badge ? <div className="mb-2">{badge}</div> : null}
-          <h1 className="text-3xl font-black tracking-tight text-on-background">{title}</h1>
-          {description ? <p className="mt-1 text-sm text-on-surface-variant">{description}</p> : null}
+          <h1 className="font-[family-name:var(--font-source-serif)] text-3xl font-bold tracking-tight text-[#111315]">
+            {title}
+          </h1>
+          {description ? <p className="mt-1.5 text-sm text-[#4B524C]">{description}</p> : null}
         </div>
         {actions ? <div className="w-full sm:w-auto">{actions}</div> : null}
       </div>

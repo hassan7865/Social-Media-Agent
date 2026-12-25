@@ -14,8 +14,8 @@ export function AuthGuard({ children }: PropsWithChildren) {
   useEffect(() => {
     if (isLoading) return;
     if (user) return;
-    if (pathname === "/login") return;
-    router.replace("/login");
+    if (pathname === "/") return;
+    router.replace("/");
   }, [isLoading, pathname, router, user]);
 
   if (isLoading) {
@@ -23,7 +23,7 @@ export function AuthGuard({ children }: PropsWithChildren) {
   }
 
   if (!user) {
-    return <AppLoader label="Redirecting to login..." fullScreen />;
+    return <AppLoader label="Redirecting..." fullScreen />;
   }
 
   return <>{children}</>;

@@ -6,17 +6,19 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* TopNavBar */}
-      <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl shadow-sm">
-        <div className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
-          <div className="text-2xl font-black tracking-tighter text-primary">SocialAgent</div>
+      <nav className="fixed top-0 z-50 w-full border-b border-[#D5D1C5] bg-[#FAF9F5]/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-4">
+          <div className="font-[family-name:var(--font-source-serif)] text-2xl font-bold tracking-tight text-[#14532D]">
+            SocialAgent
+          </div>
           <div className="flex items-center gap-4">
             <Link href="/login">
-              <Button variant="ghost" className="text-muted-foreground hover:text-primary px-4">
+              <Button variant="ghost" className="px-4 text-[#4B524C] hover:text-[#14532D]">
                 Login
               </Button>
             </Link>
             <Link href="/register">
-              <Button className="px-6 py-2.5 rounded-lg font-semibold hover:bg-primary/90 transition-all">
+              <Button className="rounded-sm bg-[#14532D] px-6 py-2.5 font-semibold text-white hover:bg-[#166534]">
                 Get Started
               </Button>
             </Link>
@@ -26,89 +28,66 @@ export default function LandingPage() {
 
       <main>
         {/* Hero Section */}
-        <section className="relative pt-32 pb-20 md:pt-48 md:pb-40 overflow-hidden bg-background">
-          <div className="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-            <div className="md:col-span-7 z-10">
-              <h1 className="text-6xl md:text-7xl lg:text-[4.5rem] leading-none font-black tracking-tight text-foreground mb-8">
+        <section className="border-b border-[#D5D1C5] bg-[#FAF9F5] pt-32 pb-20 md:pt-44 md:pb-32">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-8 md:grid-cols-12">
+            <div className="md:col-span-7">
+              <h1 className="mb-8 font-[family-name:var(--font-source-serif)] text-5xl font-bold leading-[1.05] tracking-tight text-[#111315] md:text-7xl">
                 Your Personal <br />
-                <span className="bg-gradient-to-r from-primary to-[#7c3aed] bg-clip-text text-transparent">
+                <span className="text-[#14532D] underline decoration-[#DC2626] decoration-2 underline-offset-8">
                   Social Newsroom.
                 </span>
               </h1>
-              <p className="text-lg md:text-xl text-muted-foreground max-w-xl mb-10 leading-relaxed">
-                Transform the chaos of social media into a curated stream of brand authority. High-end automation meets editorial excellence.
+              <p className="mb-10 max-w-xl text-lg leading-relaxed text-[#4B524C] md:text-xl">
+                Transform the chaos of social media into a curated stream of brand authority. Editorial precision meets automated publishing.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col gap-4 sm:flex-row">
                 <Link href="/register">
-                  <Button size="lg" className="px-8 py-4 bg-gradient-to-br from-primary to-[#7c3aed] text-primary-foreground rounded-lg font-bold text-lg shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">
+                  <Button size="lg" className="rounded-sm bg-[#14532D] px-8 py-4 text-base font-semibold text-white hover:bg-[#166534]">
                     Start Curating
                   </Button>
                 </Link>
                 <Link href="/contact">
-                  <Button size="lg" className="px-8 py-4 bg-white border-2 border-primary text-primary rounded-lg font-bold text-lg hover:bg-primary hover:text-white transition-all">
+                  <Button size="lg" variant="outline" className="rounded-sm border-[#14532D] bg-white px-8 py-4 text-base font-semibold text-[#14532D] hover:bg-[#F1EFE8]">
                     Contact Us
                   </Button>
                 </Link>
               </div>
             </div>
-            <div className="md:col-span-5 relative">
-              <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl z-0">
-                <img 
-                  className="w-full h-full object-cover" 
-                  alt="high-end modern workspace" 
+            <div className="relative md:col-span-5">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-[#D5D1C5] bg-white">
+                <img
+                  className="h-full w-full object-cover"
+                  alt="high-end modern workspace"
                   src="https://landingi.com/wp-content/uploads/2024/11/social_media_benefits-1-1.webp"
                 />
               </div>
-              {/* Overlapping Glass Card */}
-              <div className="absolute -bottom-10 -left-20 hidden lg:block w-72 p-6 bg-white/80 backdrop-blur-xl rounded-xl shadow-2xl border border-border/20 z-20">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <div className="text-[0.6875rem] font-bold text-muted-foreground uppercase tracking-widest">Active Agent</div>
-                    <div className="text-sm font-bold">Drafting Viral Thread</div>
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
-                    <div className="h-full bg-primary w-2/3"></div>
-                  </div>
-                  <div className="flex justify-between text-[0.6875rem] font-medium text-muted-foreground">
-                    <span>Optimization</span>
-                    <span>88%</span>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
-          {/* Decorative Background Element */}
-          <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] -z-10"></div>
         </section>
 
         {/* Section 2: The Art of Automation */}
-        <section className="py-24 bg-muted/30">
-          <div className="max-w-7xl mx-auto px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
-              <div className="space-y-12">
-                <h2 className="text-5xl font-black tracking-tighter leading-none text-foreground">
+        <section className="border-b border-[#D5D1C5] bg-[#F1EFE8] py-24">
+          <div className="mx-auto max-w-7xl px-8">
+            <div className="grid grid-cols-1 items-start gap-16 md:grid-cols-2">
+              <div className="space-y-10">
+                <h2 className="font-[family-name:var(--font-source-serif)] text-4xl font-bold leading-tight tracking-tight text-[#111315] md:text-5xl">
                   The Art of <br />
-                  <span className="text-primary">Automation.</span>
+                  <span className="text-[#14532D]">Automation.</span>
                 </h2>
-                <div className="space-y-16">
-                  <div className="group">
-                    <div className="text-xs font-bold tracking-[0.2em] text-muted-foreground mb-4 uppercase">Feature 01</div>
-                    <h3 className="text-2xl font-bold mb-4 group-hover:text-primary transition-colors">AI-Powered Drafting</h3>
-                    <p className="text-muted-foreground leading-relaxed max-w-md">
+                <div className="space-y-10 border-t border-[#D5D1C5] pt-8">
+                  <div>
+                    <h3 className="mb-3 font-[family-name:var(--font-source-serif)] text-2xl font-bold text-[#111315]">
+                      AI-Powered Drafting
+                    </h3>
+                    <p className="max-w-md leading-relaxed text-[#4B524C]">
                       Our agent doesn&apos;t just write; it composes. Trained on the world&apos;s most engaging editorial styles to mirror your unique brand voice.
                     </p>
                   </div>
-                  <div className="group">
-                    <div className="text-xs font-bold tracking-[0.2em] text-muted-foreground mb-4 uppercase">Feature 02</div>
-                    <h3 className="text-2xl font-bold mb-4 group-hover:text-primary transition-colors">Multi-Platform Cohesion</h3>
-                    <p className="text-muted-foreground leading-relaxed max-w-md">
+                  <div className="border-t border-[#D5D1C5] pt-8">
+                    <h3 className="mb-3 font-[family-name:var(--font-source-serif)] text-2xl font-bold text-[#111315]">
+                      Multi-Platform Cohesion
+                    </h3>
+                    <p className="max-w-md leading-relaxed text-[#4B524C]">
                       Maintain a singular aesthetic from LinkedIn to X. Unified narratives across every touchpoint without the repetitive fatigue.
                     </p>
                   </div>

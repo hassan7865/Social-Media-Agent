@@ -21,23 +21,23 @@ export function TopNavbar() {
   const accountLabel = useMemo(() => (isCompanyOwner ? "Company owner" : "Team member"), [isCompanyOwner]);
 
   return (
-    <header className="fixed top-0 right-0 left-0 z-40 flex h-16 items-center justify-between bg-background/80 px-4 backdrop-blur-xl sm:px-6 lg:left-[240px] lg:px-8">
+    <header className="fixed top-0 right-0 left-0 z-40 flex h-16 items-center justify-between border-b border-[#D5D1C5] bg-[#FAF9F5]/95 px-4 backdrop-blur-sm sm:px-6 lg:left-[240px] lg:px-8">
       <div className="flex items-center gap-3 sm:gap-6">
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon-sm" className="lg:hidden">
-              <Menu className="h-5 w-5 text-on-surface-variant" />
+              <Menu className="h-5 w-5 text-[#4B524C]" />
               <span className="sr-only">Open navigation menu</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-[250px] p-0" showCloseButton>
+          <SheetContent side="left" className="w-[250px] border-r border-[#254030] bg-[#132219] p-0" showCloseButton>
             <AppSidebar className="h-full w-full border-r-0" />
           </SheetContent>
         </Sheet>
         <div className="relative hidden sm:block">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-outline" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#6B7268]" />
           <Input
-            className="w-52 rounded-full border-none bg-surface-container-low py-2 pr-4 pl-10 lg:w-64"
+            className="w-52 rounded-sm border border-[#D5D1C5] bg-white py-2 pr-4 pl-10 text-sm lg:w-64"
             placeholder="Search content..."
             type="search"
           />
