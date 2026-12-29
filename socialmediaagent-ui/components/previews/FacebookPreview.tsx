@@ -12,7 +12,7 @@ interface FacebookPreviewProps {
 export function FacebookPreview({ post }: FacebookPreviewProps) {
   const items = post.mediaItems ?? [];
   return (
-    <div className="w-full max-w-[480px] overflow-hidden rounded-xl border border-outline-variant/20 bg-white shadow-sm transition-all hover:shadow-md">
+    <div className="w-full max-w-[480px] overflow-hidden rounded-sm border border-outline-variant/20 bg-white shadow-sm transition-all hover:shadow-md">
       <div className="p-4">
         <div className="mb-3 flex items-center gap-3">
           <div className="h-10 w-10 rounded-full bg-surface-container-low" />

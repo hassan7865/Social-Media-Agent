@@ -11,7 +11,7 @@ interface TwitterPreviewProps {
 export function TwitterPreview({ post }: TwitterPreviewProps) {
   const items = post.mediaItems ?? [];
   return (
-    <div className="w-full max-w-[480px] rounded-2xl border border-outline-variant/20 bg-white p-4 shadow-sm transition-all hover:shadow-md">
+    <div className="w-full max-w-[480px] rounded-sm border border-outline-variant/20 bg-white p-4 shadow-sm transition-all hover:shadow-md">
       <div className="mb-3 flex items-center gap-3">
         <div className="h-10 w-10 rounded-full bg-surface-container-low" />
         <div>
@@ -21,7 +21,7 @@ export function TwitterPreview({ post }: TwitterPreviewProps) {
       </div>
       <PreviewHtmlContent html={post.content} className="text-on-surface" />
       {items.length > 0 ? (
-        <div className="mt-3 overflow-hidden rounded-2xl border border-outline-variant/10">
+        <div className="mt-3 overflow-hidden rounded-sm border border-outline-variant/10">
           <PreviewMediaGallery
             items={items}
             layout="stack"

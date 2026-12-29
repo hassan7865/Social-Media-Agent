@@ -80,7 +80,7 @@ function BrandVoiceForm({ data }: { data: BrandVoice | null | undefined }) {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-outline-variant/20 bg-white p-6 shadow-sm">
+      <div className="rounded-sm border border-outline-variant/20 bg-white p-6 shadow-sm">
         <h3 className="text-lg font-bold text-on-surface mb-1">Choose Your Brand Tone</h3>
         <p className="text-sm text-on-surface-variant mb-6">Select the voice that best represents your brand for AI-generated content.</p>
         
@@ -93,7 +93,7 @@ function BrandVoiceForm({ data }: { data: BrandVoice | null | undefined }) {
               type="button"
               onClick={() => setTone(opt.value)}
               className={cn(
-                "relative flex items-start gap-3 p-4 rounded-xl border-2 text-left transition-all duration-200",
+                "relative flex items-start gap-3 p-4 rounded-sm border-2 text-left transition-all duration-200",
                 tone === opt.value
                   ? "border-primary bg-primary/5 shadow-md"
                   : "border-outline-variant/30 bg-white hover:border-primary/50 hover:bg-surface-container-low"
@@ -126,7 +126,7 @@ function BrandVoiceForm({ data }: { data: BrandVoice | null | undefined }) {
         <Button
           onClick={onSubmit}
           disabled={isSaving}
-          className="rounded-xl bg-gradient-to-r from-primary to-primary-container bg-clip-padding px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-md shadow-primary/20 hover:shadow-lg"
+          className="rounded-sm bg-[#14532D] bg-clip-padding px-6 py-2.5 text-sm font-bold text-primary-foreground  hover:shadow-lg"
         >
           {isSaving ? "Saving..." : hasProfile ? "Update Tone" : "Save Tone"}
         </Button>
@@ -150,7 +150,7 @@ export default function BrandVoicePage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <PageHeader
-            className="rounded-2xl p-5"
+            className="rounded-sm p-5"
             title="Brand Voice"
             description="Choose how your brand sounds to your audience."
             badge={
@@ -165,11 +165,11 @@ export default function BrandVoicePage() {
         </div>
 
         <aside className="space-y-4">
-          <div className="rounded-2xl border border-outline-variant/20 bg-gradient-to-br from-primary/5 to-primary-container/30 p-6 shadow-sm">
+          <div className="rounded-sm border border-outline-variant/20 bg-[#F0EDE6] border border-[#D8D3C8] p-6 shadow-sm">
             <h3 className="text-lg font-bold text-on-surface mb-1">Current Tone</h3>
             <p className="text-xs text-on-surface-variant mb-4">Used for AI content generation</p>
             {selectedTone ? (
-              <div className="flex items-center gap-3 p-4 rounded-xl bg-white shadow-sm border border-outline-variant/20">
+              <div className="flex items-center gap-3 p-4 rounded-sm bg-white shadow-sm border border-outline-variant/20">
                 {(() => {
                   const IconComp = selectedTone.icon;
                   return <div className={cn("p-3 rounded-lg", selectedTone.bgColor)}><IconComp className={cn("w-6 h-6", selectedTone.iconColor)} /></div>;
@@ -180,13 +180,13 @@ export default function BrandVoicePage() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-xl border border-dashed border-outline-variant/40 bg-white/50 p-4 text-center">
+              <div className="rounded-sm border border-dashed border-outline-variant/40 bg-white/50 p-4 text-center">
                 <span className="text-sm text-on-surface-variant">No tone selected yet</span>
               </div>
             )}
           </div>
 
-          <div className="rounded-2xl border border-outline-variant/20 bg-white p-6 shadow-sm">
+          <div className="rounded-sm border border-outline-variant/20 bg-white p-6 shadow-sm">
             <h3 className="text-sm font-bold uppercase tracking-wider text-on-surface-variant mb-3">
               How it works
             </h3>

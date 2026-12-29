@@ -11,7 +11,7 @@ interface InstagramPreviewProps {
 export function InstagramPreview({ post }: InstagramPreviewProps) {
   const items = post.mediaItems ?? [];
   return (
-    <div className="w-full max-w-[380px] overflow-hidden rounded-2xl border border-outline-variant/20 bg-white shadow-sm transition-all hover:shadow-md">
+    <div className="w-full max-w-[380px] overflow-hidden rounded-sm border border-outline-variant/20 bg-white shadow-sm transition-all hover:shadow-md">
       <div className="flex items-center gap-3 p-3">
         <div className="h-8 w-8 rounded-full bg-surface-container-low" />
         <p className="text-sm font-semibold">{post.authorName}</p>

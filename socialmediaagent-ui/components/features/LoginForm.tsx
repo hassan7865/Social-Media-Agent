@@ -4,13 +4,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, Newspaper } from "lucide-react";
 import { useState } from "react";
 
 import { useUpdateAuth } from "@/hooks/useAuth";
 import { LoginInput, loginSchema } from "@/lib/validations/auth";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -26,133 +25,138 @@ export function LoginForm() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-br from-background via-background to-surface-container-lowest text-foreground">
-      <main className="relative flex flex-grow items-center justify-center overflow-hidden px-4 py-8 sm:px-6 sm:py-12">
-        {/* Enhanced background effects */}
-        <div className="absolute top-[-10%] right-[-5%] h-[60%] w-[40%] rounded-full bg-gradient-to-r from-primary/10 to-primary-container/5 blur-[120px] animate-pulse" />
-        <div className="absolute bottom-[-10%] left-[-5%] h-[50%] w-[30%] rounded-full bg-gradient-to-r from-secondary/10 to-secondary-container/5 blur-[100px] animate-pulse" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[30%] w-[30%] rounded-full bg-gradient-to-r from-tertiary/5 to-tertiary-container/5 blur-[80px] animate-pulse" style={{ animationDelay: '2s' }} />
+    <div className="grid min-h-screen grid-cols-1 bg-[#FBF9F5] text-[#111315] lg:grid-cols-12">
+      <aside className="hidden flex-col justify-between bg-[#123D28] p-10 text-[#FBF9F5] lg:col-span-6 lg:flex xl:p-14">
+        <Link href="/" className="flex items-center gap-2.5">
+          <span className="flex size-8 items-center justify-center rounded-sm border border-[#22C55E]/40 bg-[#1B4D35] text-white">
+            <Newspaper className="size-4" />
+          </span>
+          <span className="font-[family-name:var(--font-source-serif)] text-xl font-bold tracking-tight">
+            SocialAgent
+          </span>
+        </Link>
 
-        <div className="z-10 w-full max-w-[420px]">
-          {/* Clean header */}
-          <div className="mb-8 text-center">
-            <h1 className="text-3xl font-black tracking-tighter text-foreground">
-              SocialAgent
-            </h1>
-            <p className="mt-2 text-sm font-medium tracking-tight text-muted-foreground">
-              The Editorial Workspace
+        <div className="max-w-lg space-y-6">
+          <h1 className="font-[family-name:var(--font-source-serif)] text-4xl font-bold leading-[1.08] tracking-tight text-white xl:text-5xl">
+            Editorial discipline for every social channel.
+          </h1>
+          <p className="text-base leading-relaxed text-[#C2D4C8]">
+            Align your brand voice, draft with AI, preview across LinkedIn, X, Instagram, and Facebook, and publish from one calm newsroom.
+          </p>
+          <div className="border-t border-[#25593E] pt-6">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A3BFA9]">
+              Active Edition · Multi-Platform Desk
+            </p>
+          </div>
+        </div>
+
+        <footer className="flex items-center justify-between border-t border-[#25593E] pt-6 font-mono text-[11px] text-[#A3BFA9]">
+          <span>© 2026 SocialAgent</span>
+          <div className="flex gap-4">
+            <Link href="/help-center" className="hover:text-white">Help Center</Link>
+            <Link href="/contact" className="hover:text-white">Contact</Link>
+            <Link href="/privacy-policy" className="hover:text-white">Privacy</Link>
+          </div>
+        </footer>
+      </aside>
+
+      <main className="flex flex-col items-center justify-center px-6 py-12 lg:col-span-6">
+        <div className="mb-8 flex w-full max-w-md items-center justify-between lg:hidden">
+          <Link href="/" className="font-[family-name:var(--font-source-serif)] text-xl font-bold text-[#14532D]">
+            SocialAgent
+          </Link>
+          <Link href="/register" className="text-sm font-semibold text-[#14532D]">Get Started</Link>
+        </div>
+
+        <div className="w-full max-w-md rounded-sm border border-[#D8D3C8] bg-white p-7 sm:p-9">
+          <div className="mb-6 border-b border-[#EAE6DC] pb-5">
+            <h2 className="font-[family-name:var(--font-source-serif)] text-2xl font-bold tracking-tight text-[#111315]">
+              Sign in to Newsroom
+            </h2>
+            <p className="mt-1 text-sm text-[#4B524C]">
+              Continue drafting and scheduling your brand&apos;s posts.
             </p>
           </div>
 
-          <Card className="rounded-xl border-none bg-gradient-to-br from-surface-container-lowest/95 to-surface-container-low/90 backdrop-blur-xl shadow-[0px_20px_40px_rgba(21,28,39,0.06)] ring-1 ring-white/10 transition-all duration-300 hover:shadow-[0px_25px_50px_rgba(21,28,39,0.08)]">
-            <CardContent className="p-6 sm:p-8">
-              <div className="mb-6">
-                <h2 className="text-2xl font-bold tracking-tight text-foreground">Welcome back</h2>
-                <p className="mt-1 text-sm text-muted-foreground">Please enter your details to sign in.</p>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+            <div className="space-y-1.5">
+              <Label htmlFor="email" className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4B524C]">
+                Email Address
+              </Label>
+              <div className="relative">
+                <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#6B7268]" />
+                <Input
+                  id="email"
+                  type="email"
+                  {...form.register("email")}
+                  placeholder="you@company.com"
+                  className="h-10 rounded-sm border-[#D8D3C8] bg-[#FBF9F5] pl-9"
+                />
               </div>
+              {form.formState.errors.email ? (
+                <p className="text-xs text-[#C83226]">{form.formState.errors.email.message}</p>
+              ) : null}
+            </div>
 
-              <form className="space-y-5" onSubmit={form.handleSubmit(onSubmit)}>
-                <div className="space-y-2">
-                  <Label htmlFor="login-email" className="px-1 text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                    Email Address
-                  </Label>
-                  <div className="relative group">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60 group-focus-within:text-primary transition-colors" />
-                    <Input
-                      id="login-email"
-                      type="email"
-                      placeholder="name@company.com"
-                      className="h-auto min-h-10 rounded-lg border-0 bg-surface-container-low/80 pl-10 pr-3 py-2.5 text-sm placeholder:text-muted-foreground/60 focus:bg-surface-container-low focus:ring-2 focus:ring-primary/20 transition-all duration-300"
-                      {...form.register("email")}
-                    />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between px-1">
-                    <Label htmlFor="login-password" className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                      Password
-                    </Label>
-                    <Link href="#" className="text-xs font-bold uppercase tracking-widest text-primary transition-all hover:text-primary-container">
-                      Forgot?
-                    </Link>
-                  </div>
-                  <div className="relative group">
-                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60 group-focus-within:text-primary transition-colors" />
-                    <Input
-                      id="login-password"
-                      type={showPassword ? "text" : "password"}
-                      placeholder="••••••••"
-                      className="h-auto min-h-10 rounded-lg border-0 bg-surface-container-low/80 pl-10 pr-10 py-2.5 text-sm placeholder:text-muted-foreground/60 focus:bg-surface-container-low focus:ring-2 focus:ring-primary/20 transition-all duration-300"
-                      {...form.register("password")}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground/60 hover:text-foreground transition-colors"
-                    >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </div>
-                <div className="pt-3">
-                  <Button
-                    type="submit"
-                    disabled={isPending}
-                    className="h-auto w-full rounded-lg bg-gradient-to-r from-primary to-primary-container bg-clip-padding py-2.5 text-sm font-bold tracking-tight shadow-lg shadow-primary/25 hover:shadow-primary/30 hover:scale-[1.01] transition-all duration-300 disabled:hover:scale-100"
-                  >
-                    <span className="flex items-center justify-center gap-2">
-                      {isPending ? (
-                        <>
-                          <div className="w-4 h-4 border-2 border-on-primary/30 border-t-on-primary rounded-full animate-spin" />
-                          Logging in...
-                        </>
-                      ) : (
-                        <>
-                          Log In
-                          <span className="text-base transition-transform group-hover:translate-x-0.5">→</span>
-                        </>
-                      )}
-                    </span>
-                  </Button>
-                </div>
-              </form>
-
-              <div className="mt-6 text-center">
-                <p className="text-sm text-muted-foreground">
-                  {"Don't have an account? "}
-                  <Link href="/register" className="font-bold text-primary underline-offset-4 transition-all hover:underline hover:text-primary-container">
-                    Sign Up
-                  </Link>
-                </p>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <Label htmlFor="password" className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4B524C]">
+                  Password
+                </Label>
+                <Link href="/help-center" className="text-xs font-medium text-[#14532D] hover:underline">
+                  Need help?
+                </Link>
               </div>
-            </CardContent>
-          </Card>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#6B7268]" />
+                <Input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  {...form.register("password")}
+                  placeholder="••••••••"
+                  className="h-10 rounded-sm border-[#D8D3C8] bg-[#FBF9F5] pl-9 pr-10"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7268] hover:text-[#111315]"
+                  aria-label="Toggle password visibility"
+                >
+                  {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                </button>
+              </div>
+              {form.formState.errors.password ? (
+                <p className="text-xs text-[#C83226]">{form.formState.errors.password.message}</p>
+              ) : null}
+            </div>
 
-          <div className="mt-10 flex items-center justify-center gap-6">
-            <div className="flex items-center gap-2 opacity-60 hover:opacity-80 transition-opacity">
-              <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-widest">Secure</span>
-            </div>
-            <div className="flex items-center gap-2 opacity-60 hover:opacity-80 transition-opacity">
-              <div className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" style={{ animationDelay: '0.5s' }} />
-              <span className="text-xs font-bold uppercase tracking-widest">Cloud</span>
-            </div>
-          </div>
+            <Button
+              type="submit"
+              disabled={isPending}
+              className="h-10 w-full gap-2 rounded-sm bg-[#14532D] text-sm font-semibold text-white hover:bg-[#166534]"
+            >
+              {isPending ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  Signing in…
+                </>
+              ) : (
+                <>
+                  Sign In
+                  <ArrowRight className="size-4" />
+                </>
+              )}
+            </Button>
+          </form>
+
+          <p className="mt-6 border-t border-[#EAE6DC] pt-5 text-center text-sm text-[#4B524C]">
+            Don&apos;t have an account?{" "}
+            <Link href="/register" className="font-semibold text-[#14532D] hover:underline">
+              Create one
+            </Link>
+          </p>
         </div>
       </main>
-
-      <footer className="w-full border-t border-outline-variant/20 bg-gradient-to-r from-surface-container-lowest/80 to-surface-container-low/60 backdrop-blur-sm py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:px-8">
-          <div className="text-lg font-bold text-on-surface">SocialAgent</div>
-          <div className="flex flex-wrap justify-center gap-6">
-            <Link href="/privacy-policy" className="text-xs font-medium uppercase tracking-widest text-on-surface-variant opacity-70 transition-all hover:text-primary hover:opacity-100">Privacy</Link>
-            <Link href="/terms-of-service" className="text-xs font-medium uppercase tracking-widest text-on-surface-variant opacity-70 transition-all hover:text-primary hover:opacity-100">Terms</Link>
-            <Link href="/help-center" className="text-xs font-medium uppercase tracking-widest text-on-surface-variant opacity-70 transition-all hover:text-primary hover:opacity-100">Help</Link>
-            <Link href="/contact" className="text-xs font-medium uppercase tracking-widest text-on-surface-variant opacity-70 transition-all hover:text-primary hover:opacity-100">Contact</Link>
-          </div>
-          <div className="text-xs font-medium uppercase tracking-widest text-on-surface-variant opacity-70">© 2026 SocialAgent</div>
-        </div>
-      </footer>
     </div>
   );
 }

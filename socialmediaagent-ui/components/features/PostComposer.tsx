@@ -273,12 +273,12 @@ export function PostComposer() {
       {platformsLoading ? (
         <div className="h-10 w-full max-w-md animate-pulse rounded-full bg-white/60" />
       ) : connectedPlatforms.length === 0 ? (
-        <div className="w-full max-w-lg rounded-2xl border border-outline-variant/25 bg-white/80 p-4 shadow-sm">
+        <div className="w-full max-w-lg rounded-sm border border-outline-variant/25 bg-white/80 p-4 shadow-sm">
           <p className="text-sm font-medium text-on-surface">No connected platforms yet.</p>
           <p className="mt-1 text-xs text-on-surface-variant">
             Connect at least one account to choose where this post will go.
           </p>
-          <Button type="button" asChild className="mt-3 rounded-xl font-semibold" size="sm">
+          <Button type="button" asChild className="mt-3 rounded-sm font-semibold" size="sm">
             <Link href="/platforms">Go to Platforms</Link>
           </Button>
         </div>
@@ -351,7 +351,7 @@ export function PostComposer() {
                   {attachments.map((a) => (
                     <div
                       key={a.id}
-                      className="relative aspect-square overflow-hidden rounded-xl border border-outline-variant/20 bg-black/5 shadow-sm"
+                      className="relative aspect-square overflow-hidden rounded-sm border border-outline-variant/20 bg-black/5 shadow-sm"
                     >
                       <PreviewPostMedia url={a.url} mediaType={a.type} className="h-full w-full object-cover" />
                       <Button
@@ -374,7 +374,7 @@ export function PostComposer() {
                   variant="outline"
                   disabled={isUploadingMedia || uploadMedia.isPending}
                   onClick={onPickFile}
-                  className="h-auto w-full flex-col items-stretch gap-2 rounded-2xl border-dashed border-outline-variant/40 bg-white py-5 shadow-[0px_20px_40px_rgba(21,28,39,0.04)]"
+                  className="h-auto w-full flex-col items-stretch gap-2 rounded-sm border-dashed border-outline-variant/40 bg-white py-5 border border-[#D8D3C8]"
                 >
                   <div className="flex items-center justify-center gap-2 text-sm font-semibold">
                     {isUploadingMedia || uploadMedia.isPending ? (
@@ -402,7 +402,7 @@ export function PostComposer() {
                   <Label className="text-[11px] font-bold uppercase tracking-[0.1em] text-outline">AI Assistant</Label>
                 </div>
                 {connectedPlatforms.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-warning/40 bg-warning/5 p-5">
+                  <div className="rounded-sm border border-dashed border-warning/40 bg-warning/5 p-5">
                     <div className="flex items-center gap-3">
                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-warning/10">
                         <Wand2 className="h-5 w-5 text-warning" />
@@ -419,10 +419,10 @@ export function PostComposer() {
                     </div>
                   </div>
                 ) : (
-                  <div className="relative rounded-xl border border-outline-variant/20 bg-white shadow-sm focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary/50 transition-all">
+                  <div className="relative rounded-sm border border-outline-variant/20 bg-white shadow-sm focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary/50 transition-all">
                     <Textarea
                       ref={textareaRef}
-                      className="min-h-[100px] w-full resize-none rounded-xl border-none p-4 pr-12 text-sm shadow-none focus:ring-0"
+                      className="min-h-[100px] w-full resize-none rounded-sm border-none p-4 pr-12 text-sm shadow-none focus:ring-0"
                       placeholder="Describe what you want to post... (e.g., 'Write a post about our new product launch')"
                       value={aiPrompt}
                       onChange={handleAiPromptChange}
@@ -431,7 +431,7 @@ export function PostComposer() {
                       type="button"
                       size="icon"
                       className={cn(
-                        "absolute bottom-3 right-3 h-9 w-9 rounded-full bg-gradient-to-br from-primary to-primary-container shadow-md",
+                        "absolute bottom-3 right-3 h-9 w-9 rounded-full bg-[#14532D] shadow-md",
                         aiStreaming && "pointer-events-none",
                       )}
                       onClick={handleAIGenerate}
@@ -452,7 +452,7 @@ export function PostComposer() {
                   <Wand2 className="h-4 w-4 text-outline" />
                   <Label className="text-[11px] font-bold uppercase tracking-[0.1em] text-outline">AI Assistant</Label>
                 </div>
-                <div className="rounded-xl border border-dashed border-outline-variant/40 bg-surface-container-low/50 p-5">
+                <div className="rounded-sm border border-dashed border-outline-variant/40 bg-surface-container-low/50 p-5">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
                       <Wand2 className="h-5 w-5 text-primary" />
@@ -476,7 +476,7 @@ export function PostComposer() {
               <div className="relative">
                 <CalendarClock className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-outline" />
                 <Input
-                  className="rounded-xl border-none bg-white py-3 pr-4 pl-10 shadow-[0px_20px_40px_rgba(21,28,39,0.04)]"
+                  className="rounded-sm border-none bg-white py-3 pr-4 pl-10 border border-[#D8D3C8]"
                   type="datetime-local"
                   value={scheduledAt}
                   onChange={(e) => setScheduledAt(e.target.value)}
@@ -485,7 +485,7 @@ export function PostComposer() {
             </section>
           <div className="flex items-center justify-end gap-3 pt-1">
             {connectedPlatforms.length === 0 ? (
-              <div className="flex flex-1 items-center justify-center rounded-xl border border-dashed border-warning/40 bg-warning/5 px-4 py-3">
+              <div className="flex flex-1 items-center justify-center rounded-sm border border-dashed border-warning/40 bg-warning/5 px-4 py-3">
                 <div className="flex items-center gap-2">
                   <Send className="h-4 w-4 text-warning" />
                   <span className="text-sm font-medium text-warning">
@@ -499,7 +499,7 @@ export function PostComposer() {
                 variant="outline"
                 onClick={handleSave}
                 disabled={saveDisabled}
-                className="rounded-xl border-outline-variant/30 font-semibold"
+                className="rounded-sm border-outline-variant/30 font-semibold"
               >
                 {createPost.isPending ? "Saving..." : "Save"}
               </Button>
@@ -507,7 +507,7 @@ export function PostComposer() {
           </div>
         </div>
 
-        <div className="space-y-6 rounded-3xl border border-outline-variant/20 bg-surface-container-low p-4 sm:space-y-8 sm:p-6 lg:p-8">
+        <div className="space-y-6 rounded-sm border border-outline-variant/20 bg-surface-container-low p-4 sm:space-y-8 sm:p-6 lg:p-8">
           <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h3 className="flex items-center gap-2 text-xl font-bold">
               <Sparkles size={18} className="text-primary" />

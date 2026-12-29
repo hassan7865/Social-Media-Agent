@@ -21,7 +21,7 @@ export function TopNavbar() {
   const accountLabel = useMemo(() => (isCompanyOwner ? "Company owner" : "Team member"), [isCompanyOwner]);
 
   return (
-    <header className="fixed top-0 right-0 left-0 z-40 flex h-16 items-center justify-between border-b border-[#D5D1C5] bg-[#FAF9F5]/95 px-4 backdrop-blur-sm sm:px-6 lg:left-[240px] lg:px-8">
+    <header className="fixed top-0 right-0 left-0 z-40 flex h-16 items-center justify-between border-b border-[#D5D1C5] bg-[#FAF9F5]/95 px-4  sm:px-6 lg:left-[240px] lg:px-8">
       <div className="flex items-center gap-3 sm:gap-6">
         <Sheet>
           <SheetTrigger asChild>
@@ -47,7 +47,7 @@ export function TopNavbar() {
         <div className="mx-1 hidden h-8 w-px bg-outline-variant/20 sm:mx-2 sm:block" />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button type="button" variant="ghost" className="gap-2 rounded-xl px-2 sm:gap-3">
+            <Button type="button" variant="ghost" className="gap-2 rounded-sm px-2 sm:gap-3">
               <div className="hidden text-right sm:block">
                 <p className="text-sm font-bold leading-tight">{user?.full_name || user?.email || "User"}</p>
                 <p className="text-[10px] font-medium text-on-surface-variant">{accountLabel}</p>

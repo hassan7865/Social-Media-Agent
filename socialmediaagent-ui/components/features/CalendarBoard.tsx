@@ -197,10 +197,10 @@ export function CalendarBoard() {
             }
           />
 
-          <div className="overflow-hidden rounded-3xl border border-outline-variant/20 bg-surface-container-low/50">
+          <div className="overflow-hidden rounded-sm border border-outline-variant/20 bg-surface-container-low/50">
             <div className="overflow-x-auto">
             <div className="min-w-[980px]">
-            <div className="grid grid-cols-7 border-b border-outline-variant/20 bg-white/40 backdrop-blur-sm">
+            <div className="grid grid-cols-7 border-b border-outline-variant/20 bg-white/40 ">
               {dayHeaders.map((d) => (
                 <div key={d.toISOString()} className="px-6 py-4 text-center text-sm font-black">{format(d, "EEE dd")}</div>
               ))}
@@ -227,7 +227,7 @@ export function CalendarBoard() {
                             setIsEditing(false);
                             setPanelOpen(true);
                           }}
-                          className={`h-auto w-full min-w-0 max-w-full flex-col items-stretch overflow-hidden rounded-2xl border border-outline-variant/20 bg-white p-3 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md ${
+                          className={`h-auto w-full min-w-0 max-w-full flex-col items-stretch overflow-hidden rounded-sm border border-outline-variant/20 bg-white p-3 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md ${
                             activePostId === post.id ? "ring-2 ring-primary/20" : ""
                           }`}
                           style={{ borderLeft: `3px solid ${post.borderColor}` }}
@@ -247,7 +247,7 @@ export function CalendarBoard() {
                         </Button>
                       ))}
                     {!isLoading && !isError && weekPosts.filter((p) => isSameDay(p.day, dayDate)).length === 0 ? (
-                      <p className="rounded-xl bg-white/70 p-3 text-xs text-on-surface-variant">No posts</p>
+                      <p className="rounded-sm bg-white/70 p-3 text-xs text-on-surface-variant">No posts</p>
                     ) : null}
                   </div>
                 </div>
@@ -278,7 +278,7 @@ export function CalendarBoard() {
               isSwitchingPost ? "translate-y-1 opacity-70" : "translate-y-0 opacity-100"
             }`}
           >
-            <div className="rounded-2xl border border-outline-variant/20 bg-surface-container-low/40 p-4">
+            <div className="rounded-sm border border-outline-variant/20 bg-surface-container-low/40 p-4">
               <p className="text-xs font-bold uppercase tracking-widest text-on-surface-variant">{activePost?.platform ?? "No Selection"}</p>
               <p className="mt-1 text-sm font-semibold">{activePost?.time ?? "-"}</p>
               {activePost ? (
@@ -304,7 +304,7 @@ export function CalendarBoard() {
               ) : activePost ? (
                 <div
                   className={cn(
-                    "rounded-2xl border border-outline-variant/20 bg-white p-4 text-sm leading-relaxed text-on-surface",
+                    "rounded-sm border border-outline-variant/20 bg-white p-4 text-sm leading-relaxed text-on-surface",
                     "[&_p]:mb-2 [&_p:last-child]:mb-0 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5",
                     "[&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-0.5 [&_strong]:font-semibold",
                     "[&_a]:text-primary [&_a]:underline",
@@ -316,7 +316,7 @@ export function CalendarBoard() {
                   }}
                 />
               ) : (
-                <p className="rounded-2xl border border-outline-variant/20 bg-white p-4 text-sm text-on-surface-variant">
+                <p className="rounded-sm border border-outline-variant/20 bg-white p-4 text-sm text-on-surface-variant">
                   Select a post from the calendar to preview details.
                 </p>
               )}
@@ -371,7 +371,7 @@ export function CalendarBoard() {
                         {editMedia.map((a) => (
                           <div
                             key={a.id}
-                            className="relative aspect-square overflow-hidden rounded-xl border border-outline-variant/20 bg-black/5"
+                            className="relative aspect-square overflow-hidden rounded-sm border border-outline-variant/20 bg-black/5"
                           >
                             <PreviewPostMedia url={a.url} mediaType={a.type} className="h-full w-full object-cover" />
                             <Button
@@ -394,7 +394,7 @@ export function CalendarBoard() {
                         variant="outline"
                         disabled={isUploadingMedia || uploadMedia.isPending}
                         onClick={() => mediaInputRef.current?.click()}
-                        className="h-auto w-full flex-col gap-2 rounded-xl border-dashed border-outline-variant/40 py-4"
+                        className="h-auto w-full flex-col gap-2 rounded-sm border-dashed border-outline-variant/40 py-4"
                       >
                         {isUploadingMedia || uploadMedia.isPending ? (
                           <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
@@ -412,7 +412,7 @@ export function CalendarBoard() {
                     {activePost.mediaUrls.map((url) => (
                       <div
                         key={url}
-                        className="relative aspect-square overflow-hidden rounded-xl border border-outline-variant/20 bg-black/5"
+                        className="relative aspect-square overflow-hidden rounded-sm border border-outline-variant/20 bg-black/5"
                       >
                         <PreviewPostMedia url={url} mediaType={mediaTypeFromUrl(url)} className="h-full w-full object-cover" />
                       </div>
@@ -426,7 +426,7 @@ export function CalendarBoard() {
             <Button
               type="button"
               variant="outline"
-              className="col-span-2 rounded-xl border-outline-variant/20 py-3 text-sm font-bold"
+              className="col-span-2 rounded-sm border-outline-variant/20 py-3 text-sm font-bold"
               disabled={!activePost || updatePost.isPending || isUploadingMedia || uploadMedia.isPending}
               onClick={async () => {
                 if (!activePost) return;
@@ -451,7 +451,7 @@ export function CalendarBoard() {
             <Button
               type="button"
               variant="destructive"
-              className="rounded-xl py-3 text-sm font-bold"
+              className="rounded-sm py-3 text-sm font-bold"
               disabled={!activePost || deletePost.isPending}
               onClick={async () => {
                 if (!activePost) return;

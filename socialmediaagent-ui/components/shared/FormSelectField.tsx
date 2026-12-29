@@ -44,7 +44,7 @@ export function FormSelectField({
         value={selectValue}
         onValueChange={(v) => onValueChange(v === EMPTY ? "" : v)}
       >
-        <SelectTrigger id={id} className="h-auto min-h-9 w-full rounded-xl py-2">
+        <SelectTrigger id={id} className="h-auto min-h-9 w-full rounded-sm py-2">
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>

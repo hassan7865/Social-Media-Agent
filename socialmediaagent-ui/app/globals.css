@@ -38,6 +38,8 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-tertiary: var(--tertiary);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -86,6 +88,8 @@
     --accent: #e7e4da;
     --accent-foreground: #111315;
     --destructive: #dc2626;
+    --warning: #b45309;
+    --tertiary: #c83226;
     --outline: #6b7268;
     --outline-variant: #d5d1c5;
     --border: #d5d1c5;

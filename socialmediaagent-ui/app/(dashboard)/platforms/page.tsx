@@ -173,7 +173,7 @@ export default function PlatformsPage() {
   return (
     <PageContainer>
       <PageHeader
-        className="bg-gradient-to-br from-white via-surface-container-lowest to-surface-container-low"
+        className="bg-white border border-[#D8D3C8]"
         title="Platform Connections"
         description="OAuth runs through Post for Me. For Quickstart projects, set the Post for Me Project Redirect URL to this app's /platforms?pfm_sync=all so we can refresh connections after login."
         badge={
@@ -184,15 +184,15 @@ export default function PlatformsPage() {
         }
         actions={
           <div className="grid w-full grid-cols-3 gap-2 sm:w-auto">
-            <div className="rounded-xl border border-outline-variant/20 bg-white px-3 py-2 text-center">
+            <div className="rounded-sm border border-outline-variant/20 bg-white px-3 py-2 text-center">
               <p className="text-xs text-on-surface-variant">Connected</p>
               <p className="text-lg font-black text-on-surface">{connectedCount}</p>
             </div>
-            <div className="rounded-xl border border-outline-variant/20 bg-white px-3 py-2 text-center">
+            <div className="rounded-sm border border-outline-variant/20 bg-white px-3 py-2 text-center">
               <p className="text-xs text-on-surface-variant">Available</p>
               <p className="text-lg font-black text-on-surface">{platformOptions.length}</p>
             </div>
-            <div className="rounded-xl border border-outline-variant/20 bg-white px-3 py-2 text-center">
+            <div className="rounded-sm border border-outline-variant/20 bg-white px-3 py-2 text-center">
               <p className="text-xs text-on-surface-variant">Coverage</p>
               <p className="text-lg font-black text-on-surface">{Math.round((connectedCount / platformOptions.length) * 100)}%</p>
             </div>
@@ -209,7 +209,7 @@ export default function PlatformsPage() {
           const isConnected = Boolean(connection);
           const connectionId = connection?.id ?? "";
           return (
-            <div key={platform.key} className="group rounded-2xl border border-outline-variant/20 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+            <div key={platform.key} className="group rounded-sm border border-outline-variant/20 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
               <div className="flex items-start justify-between">
                 <div>
                   <div className={`inline-flex items-center gap-2 rounded-full bg-gradient-to-r ${platform.accent} px-3 py-1 text-xs font-bold text-white`}>
@@ -258,7 +258,7 @@ export default function PlatformsPage() {
                       (platform.key === "instagram" && instagramConnect.isPending) ||
                       (platform.key === "facebook" && facebookConnect.isPending)
                     }
-                    className="gap-2 rounded-xl font-bold"
+                    className="gap-2 rounded-sm font-bold"
                   >
                     {(platform.key === "linkedin" && linkedinConnect.isPending) ||
                     (platform.key === "twitter" && twitterConnect.isPending) ||
@@ -277,7 +277,7 @@ export default function PlatformsPage() {
                       variant="outline"
                       onClick={() => testPlatform.mutate(connectionId)}
                       disabled={testPlatform.isPending || !connectionId}
-                      className="gap-2 rounded-xl border-outline-variant/20 font-bold"
+                      className="gap-2 rounded-sm border-outline-variant/20 font-bold"
                     >
                       <ShieldCheck size={14} />
                       Test
@@ -287,7 +287,7 @@ export default function PlatformsPage() {
                       variant="destructive"
                       onClick={() => deletePlatform.mutate(connectionId)}
                       disabled={deletePlatform.isPending || !connectionId}
-                      className="gap-2 rounded-xl font-bold"
+                      className="gap-2 rounded-sm font-bold"
                     >
                       <Unplug size={14} />
                       Disconnect
@@ -300,7 +300,7 @@ export default function PlatformsPage() {
         })}
       </section>
 
-      <section className="rounded-2xl border border-outline-variant/20 bg-white p-5 shadow-sm">
+      <section className="rounded-sm border border-outline-variant/20 bg-white p-5 shadow-sm">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-black">Connected Accounts</h2>
           <span className="rounded-full bg-surface-container-low px-3 py-1 text-xs font-bold text-on-surface-variant">
@@ -312,7 +312,7 @@ export default function PlatformsPage() {
             <p className="text-sm text-on-surface-variant">No connected platforms yet.</p>
           ) : (
             (data ?? []).map((item) => (
-              <div key={item.id} className="flex items-center justify-between rounded-xl border border-outline-variant/20 bg-surface-container-low/30 p-3">
+              <div key={item.id} className="flex items-center justify-between rounded-sm border border-outline-variant/20 bg-surface-container-low/30 p-3">
                 <div>
                   <p className="inline-flex items-center gap-2 text-sm font-semibold capitalize">
                     {platformIconMap[item.platform] || <svg className="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>}

@@ -87,7 +87,7 @@ function CompanyProfileForm({ data }: { data: Company | null | undefined }) {
                 id="company-name"
                 name="name"
                 defaultValue={data?.name ?? ""}
-                className="h-auto min-h-9 rounded-xl py-2"
+                className="h-auto min-h-9 rounded-sm py-2"
                 required
               />
             </div>
@@ -100,7 +100,7 @@ function CompanyProfileForm({ data }: { data: Company | null | undefined }) {
                 name="website"
                 defaultValue={data?.website ?? ""}
                 placeholder="https://example.com"
-                className="h-auto min-h-9 rounded-xl py-2"
+                className="h-auto min-h-9 rounded-sm py-2"
               />
             </div>
             <FormSelectField
@@ -132,7 +132,7 @@ function CompanyProfileForm({ data }: { data: Company | null | undefined }) {
               name="description"
               defaultValue={data?.description ?? ""}
               rows={4}
-              className="min-h-[100px] rounded-xl"
+              className="min-h-[100px] rounded-sm"
             />
           </div>
 
@@ -145,7 +145,7 @@ function CompanyProfileForm({ data }: { data: Company | null | undefined }) {
               name="value_proposition"
               defaultValue={data?.value_proposition ?? ""}
               rows={3}
-              className="min-h-[80px] rounded-xl"
+              className="min-h-[80px] rounded-sm"
             />
           </div>
 
@@ -158,7 +158,7 @@ function CompanyProfileForm({ data }: { data: Company | null | undefined }) {
               name="differentiators"
               defaultValue={data?.differentiators ?? ""}
               rows={3}
-              className="min-h-[80px] rounded-xl"
+              className="min-h-[80px] rounded-sm"
             />
           </div>
 
@@ -171,7 +171,7 @@ function CompanyProfileForm({ data }: { data: Company | null | undefined }) {
               name="key_messages"
               defaultValue={(data?.key_messages ?? []).join("\n")}
               rows={4}
-              className="min-h-[100px] rounded-xl"
+              className="min-h-[100px] rounded-sm"
             />
           </div>
 
@@ -179,7 +179,7 @@ function CompanyProfileForm({ data }: { data: Company | null | undefined }) {
             <Button
               type="submit"
               disabled={isSaving}
-              className="rounded-xl bg-gradient-to-r from-primary to-primary-container bg-clip-padding px-5 py-2.5 text-sm font-bold text-primary-foreground"
+              className="rounded-sm bg-[#14532D] bg-clip-padding px-5 py-2.5 text-sm font-bold text-primary-foreground"
             >
               {isSaving ? "Saving..." : submitLabel}
             </Button>

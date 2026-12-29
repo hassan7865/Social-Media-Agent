@@ -91,7 +91,7 @@ export function PostRichTextEditor({ content, onChange, className, editorClassNa
     () => ({
       attributes: {
         class: cn(
-          "tiptap ProseMirror min-h-[240px] max-h-[min(60vh,520px)] overflow-y-auto rounded-2xl border-none bg-white px-6 py-5 text-base leading-relaxed shadow-[0px_20px_40px_rgba(21,28,39,0.04)] outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+          "tiptap ProseMirror min-h-[240px] max-h-[min(60vh,520px)] overflow-y-auto rounded-sm border-none bg-white px-6 py-5 text-base leading-relaxed border border-[#D8D3C8] outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
           "prose-editor [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mb-2 [&_h2]:mt-4 [&_h2:first-child]:mt-0 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:mb-1.5 [&_h3]:mt-3 [&_h3:first-child]:mt-0 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-0.5 [&_p]:mb-2 [&_p:last-child]:mb-0",
           editorClassName,
         ),
@@ -122,7 +122,7 @@ export function PostRichTextEditor({ content, onChange, className, editorClassNa
     return (
       <div
         className={cn(
-          "min-h-[240px] animate-pulse rounded-2xl bg-white shadow-[0px_20px_40px_rgba(21,28,39,0.04)]",
+          "min-h-[240px] animate-pulse rounded-sm bg-white border border-[#D8D3C8]",
           className,
         )}
       />
@@ -142,7 +142,7 @@ export function PostRichTextEditor({ content, onChange, className, editorClassNa
 
   return (
     <div className={cn("space-y-2", className)}>
-      <div className="flex flex-wrap items-center gap-1 rounded-xl border border-outline-variant/15 bg-white/80 p-1.5 shadow-[0px_8px_24px_rgba(21,28,39,0.04)] backdrop-blur-sm">
+      <div className="flex flex-wrap items-center gap-1 rounded-sm border border-outline-variant/15 bg-white/80 p-1.5 border border-[#D8D3C8] ">
         <EditorToolbarButton
           label="Bold"
           pressed={editor.isActive("bold")}

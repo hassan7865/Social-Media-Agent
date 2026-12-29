@@ -117,46 +117,50 @@ export default function LandingPage() {
 
         {/* Section 3: Feature Highlight (3-column) */}
         <section className="py-32 bg-background">
-          <div className="max-w-7xl mx-auto px-8">
-            <div className="text-center mb-24">
-              <h2 className="text-4xl font-bold tracking-tight mb-4">Draft, Schedule, Engage.</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">The complete editorial workflow, reimagined for the digital age.</p>
+          <div className="mx-auto max-w-7xl px-8">
+            <div className="mb-16 border-b border-[#D8D3C8] pb-8 text-center">
+              <h2 className="mb-3 font-[family-name:var(--font-source-serif)] text-4xl font-bold tracking-tight text-[#111315]">
+                Draft, Schedule, Engage.
+              </h2>
+              <p className="mx-auto max-w-2xl text-[#4B524C]">
+                The complete editorial workflow, crafted for modern brand publishing teams.
+              </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div className="grid grid-cols-1 divide-y divide-[#D8D3C8] overflow-hidden rounded-sm border border-[#D8D3C8] bg-white md:grid-cols-3 md:divide-x md:divide-y-0">
               {/* Column 1 */}
-              <div className="bg-card p-10 rounded-2xl hover:bg-muted/50 transition-all duration-300">
-                <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-8">
-                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <div className="p-8 transition-colors hover:bg-[#FBF9F5]">
+                <div className="mb-6 flex size-12 items-center justify-center rounded-sm border border-[#14532D]/25 bg-[#14532D]/10 text-[#14532D]">
+                  <svg className="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75a2.25 2.25 0 01-1.364 2.313l-2.5 2.5a2.25 2.25 0 01-3.182 0l-2.5-2.5A2.25 2.25 0 0112.75 18V14" />
                   </svg>
                 </div>
-                <h4 className="text-xl font-bold mb-4">Strategic Drafting</h4>
-                <p className="text-muted-foreground leading-relaxed text-sm">
+                <h4 className="mb-3 font-[family-name:var(--font-source-serif)] text-xl font-bold text-[#111315]">Strategic Drafting</h4>
+                <p className="text-sm leading-relaxed text-[#4B524C]">
                   Generate context-aware content that aligns with current trends while staying rooted in your core brand pillars.
                 </p>
               </div>
               {/* Column 2 */}
-              <div className="bg-card p-10 rounded-2xl hover:bg-muted/50 transition-all duration-300">
-                <div className="w-16 h-16 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary mb-8">
-                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <div className="p-8 transition-colors hover:bg-[#FBF9F5]">
+                <div className="mb-6 flex size-12 items-center justify-center rounded-sm border border-[#1E40AF]/25 bg-[#1E40AF]/10 text-[#1E40AF]">
+                  <svg className="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
                   </svg>
                 </div>
-                <h4 className="text-xl font-bold mb-4">Precision Scheduling</h4>
-                <p className="text-muted-foreground leading-relaxed text-sm">
-                  Hit peak engagement windows automatically. Our algorithm learns when your audience is most receptive to authority.
+                <h4 className="mb-3 font-[family-name:var(--font-source-serif)] text-xl font-bold text-[#111315]">Precision Scheduling</h4>
+                <p className="text-sm leading-relaxed text-[#4B524C]">
+                  Hit peak engagement windows automatically. Schedule every channel on a clean weekly broadsheet calendar.
                 </p>
               </div>
               {/* Column 3 */}
-              <div className="bg-card p-10 rounded-2xl hover:bg-muted/50 transition-all duration-300">
-                <div className="w-16 h-16 rounded-xl bg-accent/30 flex items-center justify-center text-[#9f0044] mb-8">
-                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <div className="p-8 transition-colors hover:bg-[#FBF9F5]">
+                <div className="mb-6 flex size-12 items-center justify-center rounded-sm border border-[#C83226]/25 bg-[#C83226]/10 text-[#C83226]">
+                  <svg className="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
                   </svg>
                 </div>
-                <h4 className="text-xl font-bold mb-4">Proactive Engagement</h4>
-                <p className="text-muted-foreground leading-relaxed text-sm">
-                  Identify and engage with key industry voices. Transform passive broadcasting into meaningful digital community.
+                <h4 className="mb-3 font-[family-name:var(--font-source-serif)] text-xl font-bold text-[#111315]">Proactive Engagement</h4>
+                <p className="text-sm leading-relaxed text-[#4B524C]">
+                  Track platform-by-platform performance and publish when your audience is most receptive to authority.
                 </p>
               </div>
             </div>
@@ -165,25 +169,25 @@ export default function LandingPage() {
 
         {/* CTA Section */}
         <section className="py-20">
-          <div className="max-w-5xl mx-auto px-8">
-            <div className="relative bg-foreground text-background rounded-[2rem] p-12 md:p-20 overflow-hidden text-center">
-              {/* Background Glow */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-gradient-to-b from-primary/30 to-transparent -z-0"></div>
-              <div className="relative z-10">
-                <h2 className="text-4xl md:text-6xl font-black mb-8 leading-tight">Start your editorial <br />journey today.</h2>
-                <p className="text-lg opacity-80 max-w-xl mx-auto mb-12">Join 2,500+ digital curators building authority through precision AI automation.</p>
-                <div className="flex flex-col sm:flex-row justify-center gap-4">
-                  <Link href="/register">
-                    <Button size="lg" className="px-10 py-5 bg-primary text-primary-foreground rounded-full font-bold text-xl hover:scale-105 transition-transform shadow-2xl shadow-primary/40">
-                      Get Early Access
-                    </Button>
-                  </Link>
-                  <Link href="/contact">
-                    <Button size="lg" className="px-10 py-5 bg-white border-2 border-primary text-primary rounded-full font-bold text-xl hover:bg-primary hover:text-white transition-all">
-                      Request Demo
-                    </Button>
-                  </Link>
-                </div>
+          <div className="mx-auto max-w-5xl px-8">
+            <div className="rounded-sm border border-[#123D28] bg-[#123D28] p-12 text-center text-[#FBF9F5] md:p-16">
+              <h2 className="mb-6 font-[family-name:var(--font-source-serif)] text-4xl font-bold leading-tight md:text-5xl">
+                Start your editorial <br />journey today.
+              </h2>
+              <p className="mx-auto mb-10 max-w-xl text-base text-[#C2D4C8]">
+                Join teams building authority through cohesive brand voice, live previews, and automated scheduling.
+              </p>
+              <div className="flex flex-col justify-center gap-3 sm:flex-row">
+                <Link href="/register">
+                  <Button size="lg" className="rounded-sm bg-white px-8 py-4 text-base font-semibold text-[#123D28] hover:bg-[#F0EDE6]">
+                    Start Curating
+                  </Button>
+                </Link>
+                <Link href="/contact">
+                  <Button size="lg" variant="outline" className="rounded-sm border-[#4ADE80]/40 bg-transparent px-8 py-4 text-base font-semibold text-white hover:bg-[#1B4D35]">
+                    Request Demo
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>
@@ -191,16 +195,17 @@ export default function LandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-muted/50 py-12 px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto gap-6">
-          <div className="flex flex-col items-center md:items-start gap-4">
-            <div className="text-lg font-bold text-foreground">SocialAgent</div>
-            <p className="text-sm text-muted-foreground text-center md:text-left">© 2024 SocialAgent AI. Editorial excellence in automation.</p>
+      <footer className="border-t border-[#D8D3C8] bg-[#F0EDE6] px-8 py-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 md:flex-row">
+          <div className="flex flex-col items-center gap-2 md:items-start">
+            <div className="font-[family-name:var(--font-source-serif)] text-lg font-bold text-[#14532D]">SocialAgent</div>
+            <p className="font-mono text-[11px] text-[#4B524C]">© 2026 SocialAgent. Editorial excellence in automation.</p>
           </div>
-          <div className="flex gap-8">
-            <Link href="/privacy-policy" className="text-muted-foreground hover:text-primary transition-all text-sm opacity-80 hover:opacity-100">Privacy Policy</Link>
-            <Link href="/terms-of-service" className="text-muted-foreground hover:text-primary transition-all text-sm opacity-80 hover:opacity-100">Terms of Service</Link>
-            <Link href="/contact" className="text-muted-foreground hover:text-primary transition-all text-sm opacity-80 hover:opacity-100">Contact</Link>
+          <div className="flex flex-wrap justify-center gap-6 text-sm text-[#4B524C]">
+            <Link href="/help-center" className="hover:text-[#14532D]">Help Center</Link>
+            <Link href="/privacy-policy" className="hover:text-[#14532D]">Privacy Policy</Link>
+            <Link href="/terms-of-service" className="hover:text-[#14532D]">Terms of Service</Link>
+            <Link href="/contact" className="hover:text-[#14532D]">Contact</Link>
           </div>
         </div>
       </footer>
